@@ -1,0 +1,108 @@
+question_no,business_question,actual_answer,sql_or_calculation,interpretation
+1,Total delivered orders after cleaning across all 16 weeks,"316,981 delivered orders","SELECT COUNT(*) AS delivered_orders_all_16w
+        FROM orders_delivered;","After removing 3,702 duplicate rows, 900 test orders, 8,661 cancelled orders, and separating 10,005 refund rows, 316,981 delivered orders remain (143,255 pre-launch, 173,726 post-launch)."
+2,"Net GMV (GMV minus refunds) by city since launch, ranked","1. Bengaluru: ₹32,123,771.74 | 2. Mumbai: ₹29,164,027.49 | 3. Gurugram: ₹17,017,372.66 | 4. Hyderabad: ₹16,815,852.52","SELECT
+            city,
+            ROUND(SUM(gmv), 2) AS gross_gmv,
+            ROUND(SUM(refund_amount), 2) AS refunds,
+            ROUND(SUM(net_gmv), 2) AS net_gmv,
+            COUNT(*) AS orders,
+            RANK() OVER (ORDER BY SUM(net_gmv) DESC) AS city_rank
+        FROM orders_delivered
+        WHERE since_launch = 1
+        GROUP BY city
+        ORDER BY net_gmv DESC;","Bengaluru leads post-launch net GMV (33.8% share), followed by Mumbai (30.7%), Gurugram (17.9%), and Hyderabad (17.7%)."
+3,Percentage of orders since launch that are night orders (00:00–04:00 IST),"16.89% (29,343 of 173,726)","SELECT
+            SUM(CASE WHEN is_night = 1 THEN 1 ELSE 0 END) AS night_orders,
+            COUNT(*) AS total_orders,
+            ROUND(100.0 * SUM(CASE WHEN is_night = 1 THEN 1 ELSE 0 END) / COUNT(*), 4) AS night_share_pct
+        FROM orders_delivered
+        WHERE since_launch = 1;","Night Owl represents roughly one-sixth of all post-launch order volume across the four cities, confirming meaningful latent overnight demand."
+4,Average order value (GMV) of night and day orders since launch,Night: ₹475.08 | Day: ₹575.30,"SELECT
+            CASE WHEN is_night = 1 THEN 'Night' ELSE 'Day' END AS period,
+            COUNT(*) AS orders,
+            ROUND(AVG(gmv), 2) AS avg_gmv
+        FROM orders_delivered
+        WHERE since_launch = 1
+        GROUP BY is_night
+        ORDER BY is_night DESC;","Night baskets are ₹100.22 (17.4%) smaller than day baskets, reducing gross-margin dollars available per order to absorb higher overnight fulfillment costs."
+5,On-time delivery % (delivered <= promised minutes) for night and day since launch,Night: 80.31% | Day: 66.58%,"SELECT
+            CASE WHEN is_night = 1 THEN 'Night' ELSE 'Day' END AS period,
+            SUM(is_on_time) AS on_time_orders,
+            COUNT(*) AS total_orders,
+            ROUND(100.0 * AVG(is_on_time), 4) AS on_time_pct
+        FROM orders_delivered
+        WHERE since_launch = 1
+        GROUP BY is_night
+        ORDER BY is_night DESC;","Night on-time % is 13.73 pp higher than day, BUT only because night orders use a 15-minute promise (100% of night orders) vs 10 minutes in the day. Actual average delivery time is slower at night (12.51 min vs 9.12 min day)."
+6,Contribution margin per order for night and day since launch (incl. all store-nights),Night: ₹-21.52 | Day: ₹97.17,"SELECT
+            CASE WHEN is_night = 1 THEN 'Night' ELSE 'Day' END AS period,
+            COUNT(*) AS orders,
+            ROUND(AVG(net_revenue), 2) AS avg_net_revenue,
+            ROUND(AVG(rider_cost_per_order), 2) AS avg_rider_cost,
+            ROUND(AVG(packaging_cost), 2) AS avg_packaging_cost,
+            ROUND(AVG(night_store_cost), 2) AS avg_night_store_cost,
+            ROUND(AVG(contribution_margin), 2) AS cm_per_order,
+            ROUND(SUM(contribution_margin), 2) AS total_cm
+        FROM orders_delivered
+        WHERE since_launch = 1
+        GROUP BY is_night
+        ORDER BY is_night DESC;","Night orders lose ₹21.52/order (total ₹-631,513.43), whereas day orders earn ₹97.17/order (total ₹14,030,313.76). Night orders ARE variable-margin positive (+₹48.71/order), but fixed night-store costs (₹2,300/store-night) push total CM negative."
+7,City with the most negative contribution margin per night order,Hyderabad (₹-52.14/order),"SELECT
+            city,
+            COUNT(*) AS night_orders,
+            ROUND(AVG(contribution_margin), 2) AS cm_per_night_order,
+            ROUND(SUM(contribution_margin), 2) AS total_night_cm
+        FROM orders_delivered
+        WHERE since_launch = 1 AND is_night = 1
+        GROUP BY city
+        ORDER BY cm_per_night_order ASC;","Hyderabad averages only 22.6 orders per store-night (4 stores × 56 nights), inflating fixed night-store cost per order to ₹101.80. Gurugram (₹-50.65/order) is a close second."
+8,Night repeat rate (% of night customers placing 2+ night orders since launch),"85.72% (7,687 of 8,968)","WITH cust_night AS (
+            SELECT customer_id, COUNT(*) AS night_orders
+            FROM orders_delivered
+            WHERE since_launch = 1 AND is_night = 1
+            GROUP BY customer_id
+        )
+        SELECT
+            COUNT(*) AS night_customers,
+            SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) AS repeat_night_customers,
+            ROUND(100.0 * SUM(CASE WHEN night_orders >= 2 THEN 1 ELSE 0 END) / COUNT(*), 4) AS repeat_rate_pct
+        FROM cust_night;","Over 85% of night customers returned for a second (or more) night order within 8 weeks (avg 3.27 night orders per buyer), demonstrating very strong overnight repeat behavior."
+9,Refund rate (refunded GMV as % of GMV) for night and day orders since launch,Night: 2.72% | Day: 1.81%,"SELECT
+            CASE WHEN is_night = 1 THEN 'Night' ELSE 'Day' END AS period,
+            ROUND(SUM(refund_amount), 2) AS refunded_gmv,
+            ROUND(SUM(gmv), 2) AS total_gmv,
+            ROUND(100.0 * SUM(refund_amount) / SUM(gmv), 4) AS refund_rate_pct
+        FROM orders_delivered
+        WHERE since_launch = 1
+        GROUP BY is_night
+        ORDER BY is_night DESC;","After joining refund rows to their parent order ID (correcting for the 6-hour refund lag), night refund rate is 1.50× day's rate (+0.91 pp)."
+10,Number of duplicate order rows removed during cleaning,"3,702 duplicate rows","SELECT
+            COUNT(*) AS total_raw_rows,
+            COUNT(DISTINCT order_id) AS unique_order_ids,
+            COUNT(*) - COUNT(DISTINCT order_id) AS duplicate_rows_removed
+        FROM raw_orders;","Comprises 1,133 exact duplicates plus 2,569 cross-format duplicates differing only in city spelling and/or UTC vs IST timestamp formatting."
+11,Number of raw rows with UTC timestamps,"102,224 raw rows (30.04%)","SELECT
+            COUNT(*) AS raw_utc_rows
+        FROM raw_orders
+        WHERE source_system = 'legacy_pos' OR created_at LIKE '%Z';","100% of `legacy_pos` records carry ISO-8601 UTC timestamps ending in `Z`, while `app` records are in IST. Failure to convert adds a +5h30m misclassification error across the midnight–4 AM window."
+12,Free-delivery vs control: night orders per assigned user and % lift,Free Delivery: 0.7467 | Control: 0.6501 | Lift: +14.85%,"WITH user_orders AS (
+            SELECT
+                e.customer_id,
+                e.experiment_group,
+                COALESCE(SUM(CASE WHEN o.since_launch = 1 AND o.is_night = 1 THEN 1 ELSE 0 END), 0) AS night_orders
+            FROM experiment_assignment e
+            LEFT JOIN orders_delivered o
+                ON e.customer_id = o.customer_id
+                AND o.since_launch = 1
+                AND o.is_night = 1
+            GROUP BY e.customer_id, e.experiment_group
+        )
+        SELECT
+            experiment_group,
+            COUNT(*) AS assigned_users,
+            SUM(night_orders) AS total_night_orders,
+            ROUND(1.0 * SUM(night_orders) / COUNT(*), 6) AS night_orders_per_user
+        FROM user_orders
+        GROUP BY experiment_group
+        ORDER BY experiment_group;","Waiving the ₹25 night delivery fee drove +14.85% more night orders per assigned user (15,754 vs 13,589 orders), but the weekly lift decayed sharply from +36.57% in week 9 to -0.03% by week 16 (strong novelty effect)."

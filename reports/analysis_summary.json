@@ -1,0 +1,2520 @@
+{
+  "audit": {
+    "raw_row_counts": {
+      "orders": 340249,
+      "customers": 42000,
+      "stores": 28,
+      "riders": 240,
+      "experiment_assignment": 42000
+    },
+    "data_quality_issues": {
+      "raw_utc_timestamp_rows": 102224,
+      "raw_ist_timestamp_rows": 238025,
+      "raw_utc_unique_order_ids": 100118,
+      "city_spelling_variations_affected_rows": 102359,
+      "raw_city_value_counts": {
+        "Bengaluru": 80300,
+        "Mumbai": 72839,
+        "Gurugram": 42640,
+        "Hyderabad": 42111,
+        "Bombay": 15687,
+        "mumbai": 15577,
+        "bengaluru ": 11624,
+        "Bangalore": 11578,
+        "BLR": 11501,
+        "Gurgaon": 9228,
+        "gurugram": 9088,
+        "hyderabad ": 9041,
+        "Hyd": 9035
+      },
+      "exact_duplicate_rows": 1133,
+      "non_exact_duplicate_order_id_rows": 2569,
+      "total_duplicate_rows_removed": 3702,
+      "duplicate_rows_removed_by_status": {
+        "DELIVERED": 3477,
+        "REFUNDED": 123,
+        "CANCELLED": 102
+      },
+      "duplicate_test_rows_removed": 17,
+      "raw_test_order_rows": 917,
+      "unique_test_orders_removed": 900,
+      "test_orders_removed_by_status": {
+        "DELIVERED": 870,
+        "CANCELLED": 30
+      },
+      "refund_negative_rows_linked": 10005,
+      "cancelled_orders_excluded": 8661,
+      "raw_null_counts": {
+        "promo_code": 280899,
+        "delivered_minutes": 18921
+      },
+      "orphan_refunds": 0,
+      "invalid_delivered_minutes_in_delivered": 0,
+      "refund_lag_hours_median": 6.0,
+      "naive_refund_rows_with_night_ts": 2946,
+      "true_delivered_night_refunds": 1357
+    },
+    "cleaned_row_counts": {
+      "unique_non_test_orders_all_statuses": 335647,
+      "delivered_orders_all_16_weeks": 316981,
+      "delivered_orders_pre_launch": 143255,
+      "delivered_orders_since_launch": 173726,
+      "delivered_night_orders_since_launch": 29343,
+      "delivered_day_orders_since_launch": 144383,
+      "refunds_table_rows": 10005,
+      "cancelled_table_rows": 8661,
+      "store_nights_grid_rows": 896,
+      "zero_order_store_nights": 0
+    },
+    "date_range_delivered_ist": {
+      "min": "2026-08-03 06:00:31",
+      "max": "2026-11-22 23:59:33"
+    },
+    "rows_after_dedup_all_statuses": 336547,
+    "status_counts_after_dedup_and_test_removal": {
+      "DELIVERED": 316981,
+      "REFUNDED": 10005,
+      "CANCELLED": 8661
+    }
+  },
+  "questions": {
+    "q1_delivered_all_16w": 316981,
+    "q2_net_gmv_by_city": [
+      {
+        "city": "Bengaluru",
+        "gross_gmv": 32768928.7,
+        "refunds": 645156.96,
+        "net_gmv": 32123771.74,
+        "orders": 58749,
+        "city_rank": 1
+      },
+      {
+        "city": "Mumbai",
+        "gross_gmv": 29750190.0,
+        "refunds": 586162.51,
+        "net_gmv": 29164027.49,
+        "orders": 53326,
+        "city_rank": 2
+      },
+      {
+        "city": "Gurugram",
+        "gross_gmv": 17351666.92,
+        "refunds": 334294.26,
+        "net_gmv": 17017372.66,
+        "orders": 31009,
+        "city_rank": 3
+      },
+      {
+        "city": "Hyderabad",
+        "gross_gmv": 17133019.82,
+        "refunds": 317167.3,
+        "net_gmv": 16815852.52,
+        "orders": 30642,
+        "city_rank": 4
+      }
+    ],
+    "q3_night_share_pct": 16.890390615106547,
+    "q3_night_orders": 29343,
+    "q3_total_post_launch_orders": 173726,
+    "q4_night_aov": 475.07597246361996,
+    "q4_day_aov": 575.3007707278558,
+    "q5_night_on_time_pct": 80.31216985311659,
+    "q5_day_on_time_pct": 66.58401612378188,
+    "q6_night_cm_per_order": -21.521774515216574,
+    "q6_day_cm_per_order": 97.17427785265578,
+    "q6_night_total_cm": -631513.4295999999,
+    "q6_day_total_cm": 14030313.7592,
+    "q7_cm_by_city_night": [
+      {
+        "city": "Hyderabad",
+        "night_orders": 5061,
+        "cm_per_night_order": -52.14308919185932,
+        "total_night_cm": -263896.1744
+      },
+      {
+        "city": "Gurugram",
+        "night_orders": 5239,
+        "cm_per_night_order": -50.65469589616339,
+        "total_night_cm": -265379.9518
+      },
+      {
+        "city": "Mumbai",
+        "night_orders": 8973,
+        "cm_per_night_order": -9.40840082469631,
+        "total_night_cm": -84421.58059999999
+      },
+      {
+        "city": "Bengaluru",
+        "night_orders": 10070,
+        "cm_per_night_order": -1.769187964250248,
+        "total_night_cm": -17815.722799999996
+      }
+    ],
+    "q8_night_repeat_rate_pct": 85.71587867975022,
+    "q8_night_customers": 8968,
+    "q8_repeat_night_customers": 7687,
+    "q9_night_refund_rate_pct": 2.718752410706824,
+    "q9_day_refund_rate_pct": 1.8103980846462955,
+    "q10_duplicates_removed": 3702,
+    "q11_raw_utc_rows": 102224,
+    "q12_free_delivery_orders_per_user": 0.74670584889563,
+    "q12_control_orders_per_user": 0.6501291742416994,
+    "q12_lift_pct": 14.85499781894516,
+    "q12_table": [
+      {
+        "experiment_group": "control",
+        "assigned_users": 20902,
+        "total_night_orders": 13589,
+        "night_orders_per_user": 0.6501291742416994
+      },
+      {
+        "experiment_group": "free_delivery",
+        "assigned_users": 21098,
+        "total_night_orders": 15754,
+        "night_orders_per_user": 0.74670584889563
+      }
+    ]
+  },
+  "unit_economics": {
+    "by_period": [
+      {
+        "period": "Night",
+        "orders": 29343,
+        "gmv_total": 13940154.26,
+        "gmv_per_order": 475.07597246361996,
+        "discount_per_order": 10.840027945336196,
+        "delivery_fee_per_order": 11.577718706335412,
+        "net_revenue_per_order": 113.70962650035784,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.23140101557442,
+        "night_store_cost_total": 2060800.0,
+        "cm_per_order": -21.521774515216574,
+        "total_cm": -631513.4295999999,
+        "refund_amt_per_order": 12.916139454043554,
+        "cm_refund_adj_per_order": -24.363325195106157,
+        "total_cm_refund_adj": -714893.0512,
+        "on_time_pct": 80.31216985311659,
+        "refund_rate_pct": 4.624612343659476,
+        "refund_rate_gmv_pct": 2.718752410706824
+      },
+      {
+        "period": "Day",
+        "orders": 144383,
+        "gmv_total": 83063651.18,
+        "gmv_per_order": 575.3007707278558,
+        "discount_per_order": 11.726497025273058,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.9863402145682,
+        "rider_cost_per_order": 34.81206236191241,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.17427785265578,
+        "total_cm": 14030313.7592,
+        "refund_amt_per_order": 10.415234134212476,
+        "cm_refund_adj_per_order": 94.88292634312903,
+        "total_cm_refund_adj": 13699481.5542,
+        "on_time_pct": 66.58401612378188,
+        "refund_rate_pct": 2.992041999404362,
+        "refund_rate_gmv_pct": 1.8103980846462955
+      }
+    ],
+    "by_city_period": [
+      {
+        "city": "Bengaluru",
+        "period": "Night",
+        "orders": 10070,
+        "gmv_total": 4806626.25,
+        "gmv_per_order": 477.3213753723932,
+        "discount_per_order": 10.742302879841112,
+        "delivery_fee_per_order": 11.745283018867925,
+        "net_revenue_per_order": 114.39267896722939,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 51.16186693147964,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -1.769187964250248,
+        "total_cm": -17815.722799999996,
+        "refund_amt_per_order": 13.287503475670308,
+        "cm_refund_adj_per_order": -4.692438728897716,
+        "total_cm_refund_adj": -47252.858,
+        "on_time_pct": 80.25819265143991,
+        "refund_rate_pct": 4.627606752730884,
+        "refund_rate_gmv_pct": 2.783764599962395
+      },
+      {
+        "city": "Bengaluru",
+        "period": "Day",
+        "orders": 48679,
+        "gmv_total": 27962302.45,
+        "gmv_per_order": 574.4222857905874,
+        "discount_per_order": 11.7001335278046,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.7988734978122,
+        "rider_cost_per_order": 34.81464286447955,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 96.98423063333264,
+        "total_cm": 4721095.363,
+        "refund_amt_per_order": 10.504566650917234,
+        "cm_refund_adj_per_order": 94.67322597013086,
+        "total_cm_refund_adj": 4608597.967,
+        "on_time_pct": 66.4557612111999,
+        "refund_rate_pct": 2.9828057273156805,
+        "refund_rate_gmv_pct": 1.8287185074060308
+      },
+      {
+        "city": "Gurugram",
+        "period": "Night",
+        "orders": 5239,
+        "gmv_total": 2469618.56,
+        "gmv_per_order": 471.39121206337086,
+        "discount_per_order": 10.91987974804352,
+        "delivery_fee_per_order": 11.380988738308838,
+        "net_revenue_per_order": 112.68468184768085,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 98.33937774384424,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -50.65469589616339,
+        "total_cm": -265379.9518,
+        "refund_amt_per_order": 12.877154037029968,
+        "cm_refund_adj_per_order": -53.487669784309986,
+        "total_cm_refund_adj": -280221.902,
+        "on_time_pct": 79.91983202901316,
+        "refund_rate_pct": 4.600114525672838,
+        "refund_rate_gmv_pct": 2.73173400510887
+      },
+      {
+        "city": "Gurugram",
+        "period": "Day",
+        "orders": 25770,
+        "gmv_total": 14882048.36,
+        "gmv_per_order": 577.495085758634,
+        "discount_per_order": 11.87789095847885,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.43578285603414,
+        "rider_cost_per_order": 34.81055490880869,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.62522794722545,
+        "total_cm": 2515802.1242,
+        "refund_amt_per_order": 10.354320915793558,
+        "cm_refund_adj_per_order": 95.34727734575087,
+        "total_cm_refund_adj": 2457099.3372,
+        "on_time_pct": 66.20488940628638,
+        "refund_rate_pct": 2.9569266589057044,
+        "refund_rate_gmv_pct": 1.7929712600396361
+      },
+      {
+        "city": "Hyderabad",
+        "period": "Night",
+        "orders": 5061,
+        "gmv_total": 2420228.8,
+        "gmv_per_order": 478.21157873937955,
+        "discount_per_order": 11.075344793519067,
+        "delivery_fee_per_order": 11.885002963841139,
+        "net_revenue_per_order": 114.65497443193044,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 101.79806362378976,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -52.14308919185932,
+        "total_cm": -263896.1744,
+        "refund_amt_per_order": 11.499920964236317,
+        "cm_refund_adj_per_order": -54.673071803991306,
+        "total_cm_refund_adj": -276700.4164,
+        "on_time_pct": 80.08298755186722,
+        "refund_rate_pct": 4.149377593360995,
+        "refund_rate_gmv_pct": 2.4047767715184616
+      },
+      {
+        "city": "Hyderabad",
+        "period": "Day",
+        "orders": 25581,
+        "gmv_total": 14712791.02,
+        "gmv_per_order": 575.1452648450021,
+        "discount_per_order": 11.800487080254877,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.9358511082444,
+        "rider_cost_per_order": 34.79934326257769,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.1365078456667,
+        "total_cm": 2484849.0072,
+        "refund_amt_per_order": 10.123380634064345,
+        "cm_refund_adj_per_order": 94.90936410617256,
+        "total_cm_refund_adj": 2427876.4432,
+        "on_time_pct": 66.81130526562683,
+        "refund_rate_pct": 2.9944099136077558,
+        "refund_rate_gmv_pct": 1.7601432634227685
+      },
+      {
+        "city": "Mumbai",
+        "period": "Night",
+        "orders": 8973,
+        "gmv_total": 4243680.65,
+        "gmv_per_order": 472.9388888888889,
+        "discount_per_order": 10.770353282068427,
+        "delivery_fee_per_order": 11.331215869831718,
+        "net_revenue_per_order": 113.00829370333221,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 57.41669452802853,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -9.40840082469631,
+        "total_cm": -84421.58059999999,
+        "refund_amt_per_order": 13.320919424941492,
+        "cm_refund_adj_per_order": -12.339003098183438,
+        "total_cm_refund_adj": -110717.87479999999,
+        "on_time_pct": 80.73108213529477,
+        "refund_rate_pct": 4.903599687952747,
+        "refund_rate_gmv_pct": 2.816625940031561
+      },
+      {
+        "city": "Mumbai",
+        "period": "Day",
+        "orders": 44353,
+        "gmv_total": 25506509.35,
+        "gmv_per_order": 575.079686830654,
+        "discount_per_order": 11.62479448966248,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.96007631501814,
+        "rider_cost_per_order": 34.81744188668185,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.14263442833631,
+        "total_cm": 4308567.2648,
+        "refund_amt_per_order": 10.520909521340158,
+        "cm_refund_adj_per_order": 94.82803433364147,
+        "total_cm_refund_adj": 4205907.8068,
+        "on_time_pct": 66.8139697427457,
+        "refund_rate_pct": 3.02121615223322,
+        "refund_rate_gmv_pct": 1.82946985648587
+      }
+    ],
+    "by_city_night": [
+      {
+        "city": "Hyderabad",
+        "orders": 5061,
+        "gmv_total": 2420228.8,
+        "gmv_per_order": 478.21157873937955,
+        "discount_per_order": 11.075344793519067,
+        "delivery_fee_per_order": 11.885002963841139,
+        "net_revenue_per_order": 114.65497443193044,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 101.79806362378976,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -52.14308919185932,
+        "total_cm": -263896.1744,
+        "refund_amt_per_order": 11.499920964236317,
+        "cm_refund_adj_per_order": -54.673071803991306,
+        "total_cm_refund_adj": -276700.4164,
+        "on_time_pct": 80.08298755186722,
+        "refund_rate_pct": 4.149377593360995,
+        "refund_rate_gmv_pct": 2.4047767715184616
+      },
+      {
+        "city": "Gurugram",
+        "orders": 5239,
+        "gmv_total": 2469618.56,
+        "gmv_per_order": 471.39121206337086,
+        "discount_per_order": 10.91987974804352,
+        "delivery_fee_per_order": 11.380988738308838,
+        "net_revenue_per_order": 112.68468184768085,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 98.33937774384424,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -50.65469589616339,
+        "total_cm": -265379.9518,
+        "refund_amt_per_order": 12.877154037029968,
+        "cm_refund_adj_per_order": -53.487669784309986,
+        "total_cm_refund_adj": -280221.902,
+        "on_time_pct": 79.91983202901316,
+        "refund_rate_pct": 4.600114525672838,
+        "refund_rate_gmv_pct": 2.73173400510887
+      },
+      {
+        "city": "Mumbai",
+        "orders": 8973,
+        "gmv_total": 4243680.65,
+        "gmv_per_order": 472.9388888888889,
+        "discount_per_order": 10.770353282068427,
+        "delivery_fee_per_order": 11.331215869831718,
+        "net_revenue_per_order": 113.00829370333221,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 57.41669452802853,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -9.40840082469631,
+        "total_cm": -84421.58059999999,
+        "refund_amt_per_order": 13.320919424941492,
+        "cm_refund_adj_per_order": -12.339003098183438,
+        "total_cm_refund_adj": -110717.87479999999,
+        "on_time_pct": 80.73108213529477,
+        "refund_rate_pct": 4.903599687952747,
+        "refund_rate_gmv_pct": 2.816625940031561
+      },
+      {
+        "city": "Bengaluru",
+        "orders": 10070,
+        "gmv_total": 4806626.25,
+        "gmv_per_order": 477.3213753723932,
+        "discount_per_order": 10.742302879841112,
+        "delivery_fee_per_order": 11.745283018867925,
+        "net_revenue_per_order": 114.39267896722939,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 51.16186693147964,
+        "night_store_cost_total": 515200.0,
+        "cm_per_order": -1.769187964250248,
+        "total_cm": -17815.722799999996,
+        "refund_amt_per_order": 13.287503475670308,
+        "cm_refund_adj_per_order": -4.692438728897716,
+        "total_cm_refund_adj": -47252.858,
+        "on_time_pct": 80.25819265143991,
+        "refund_rate_pct": 4.627606752730884,
+        "refund_rate_gmv_pct": 2.783764599962395
+      }
+    ],
+    "by_hour_band": [
+      {
+        "hour_band": "00-04 Night",
+        "orders": 29343,
+        "gmv_total": 13940154.26,
+        "gmv_per_order": 475.07597246361996,
+        "discount_per_order": 10.840027945336196,
+        "delivery_fee_per_order": 11.577718706335412,
+        "net_revenue_per_order": 113.70962650035784,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.23140101557442,
+        "night_store_cost_total": 2060800.0,
+        "cm_per_order": -21.521774515216574,
+        "total_cm": -631513.4295999999,
+        "refund_amt_per_order": 12.916139454043554,
+        "cm_refund_adj_per_order": -24.363325195106157,
+        "total_cm_refund_adj": -714893.0512,
+        "on_time_pct": 80.31216985311659,
+        "refund_rate_pct": 4.624612343659476,
+        "refund_rate_gmv_pct": 2.718752410706824
+      },
+      {
+        "hour_band": "06-11 Morning",
+        "orders": 21782,
+        "gmv_total": 12498242.06,
+        "gmv_per_order": 573.787625562391,
+        "discount_per_order": 11.677111376365806,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.66431312092556,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.66431312092554,
+        "total_cm": 2127324.0684,
+        "refund_amt_per_order": 10.982401065099623,
+        "cm_refund_adj_per_order": 95.24818488660362,
+        "total_cm_refund_adj": 2074695.9632,
+        "on_time_pct": 66.4631346983748,
+        "refund_rate_pct": 3.0529795243779265,
+        "refund_rate_gmv_pct": 1.9140184583686963
+      },
+      {
+        "hour_band": "11-16 Afternoon",
+        "orders": 39267,
+        "gmv_total": 22696272.64,
+        "gmv_per_order": 577.9986410981231,
+        "discount_per_order": 11.77885909287697,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.56835204115416,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.56835204115416,
+        "total_cm": 3870483.4796,
+        "refund_amt_per_order": 10.677602821707795,
+        "cm_refund_adj_per_order": 96.21927942037843,
+        "total_cm_refund_adj": 3778242.445,
+        "on_time_pct": 67.11742684697074,
+        "refund_rate_pct": 3.045814551659154,
+        "refund_rate_gmv_pct": 1.847340471496909
+      },
+      {
+        "hour_band": "16-21 Evening",
+        "orders": 56965,
+        "gmv_total": 32672215.05,
+        "gmv_per_order": 573.548934433424,
+        "discount_per_order": 11.702836127446679,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.60614162731503,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.60614162731503,
+        "total_cm": 5560133.8578,
+        "refund_amt_per_order": 9.944608619327658,
+        "cm_refund_adj_per_order": 95.41832773106294,
+        "total_cm_refund_adj": 5435505.0392,
+        "on_time_pct": 66.22838585096112,
+        "refund_rate_pct": 2.9333801457035023,
+        "refund_rate_gmv_pct": 1.7338727390630346
+      },
+      {
+        "hour_band": "21-24 Late Night",
+        "orders": 26369,
+        "gmv_total": 15196921.43,
+        "gmv_per_order": 576.3176999506996,
+        "discount_per_order": 11.740432325837158,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.20699887746974,
+        "rider_cost_per_order": 38.44643331184345,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 93.7605655656263,
+        "total_cm": 2472372.3534,
+        "refund_amt_per_order": 10.572719101975807,
+        "cm_refund_adj_per_order": 91.43456736319163,
+        "total_cm_refund_adj": 2411038.1068,
+        "on_time_pct": 66.65781789222193,
+        "refund_rate_pct": 2.988357541051993,
+        "refund_rate_gmv_pct": 1.8345296531548891
+      }
+    ],
+    "by_hour": [
+      {
+        "hour": 0,
+        "orders": 12281,
+        "gmv_total": 5841368.25,
+        "gmv_per_order": 475.64272046250306,
+        "discount_per_order": 10.68850093640583,
+        "delivery_fee_per_order": 11.562576337431805,
+        "net_revenue_per_order": 113.8525046331732,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.09233879392598,
+        "night_store_cost_total": 860804.0127282048,
+        "cm_per_order": -21.239834160752775,
+        "total_cm": -260846.40332820485,
+        "refund_amt_per_order": 13.31508753358847,
+        "cm_refund_adj_per_order": -24.16915341814224,
+        "total_cm_refund_adj": -296821.37312820484,
+        "on_time_pct": 80.92989170263007,
+        "refund_rate_pct": 4.63317319436528,
+        "refund_rate_gmv_pct": 2.799388482313198
+      },
+      {
+        "hour": 1,
+        "orders": 8796,
+        "gmv_total": 4164579.29,
+        "gmv_per_order": 473.4628569804457,
+        "discount_per_order": 10.934472487494315,
+        "delivery_fee_per_order": 11.439859026830378,
+        "net_revenue_per_order": 113.19610361527968,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.03881030788688,
+        "night_store_cost_total": 616061.375468173,
+        "cm_per_order": -21.8427066926072,
+        "total_cm": -192128.44806817293,
+        "refund_amt_per_order": 11.68213278763074,
+        "cm_refund_adj_per_order": -24.41277590588596,
+        "total_cm_refund_adj": -214734.77686817292,
+        "on_time_pct": 80.11596180081855,
+        "refund_rate_pct": 4.490677580718509,
+        "refund_rate_gmv_pct": 2.4673810448690006
+      },
+      {
+        "hour": 2,
+        "orders": 5303,
+        "gmv_total": 2519532.77,
+        "gmv_per_order": 475.1146087120498,
+        "discount_per_order": 11.024463511220064,
+        "delivery_fee_per_order": 11.832924759570055,
+        "net_revenue_per_order": 113.93275670375259,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.48570866034781,
+        "night_store_cost_total": 373785.71302582446,
+        "cm_per_order": -21.55295195659522,
+        "total_cm": -114295.30422582444,
+        "refund_amt_per_order": 12.569392796530266,
+        "cm_refund_adj_per_order": -24.318218371831875,
+        "total_cm_refund_adj": -128959.51202582443,
+        "on_time_pct": 79.37016782953046,
+        "refund_rate_pct": 4.5068828964736944,
+        "refund_rate_gmv_pct": 2.645549634982521
+      },
+      {
+        "hour": 3,
+        "orders": 2963,
+        "gmv_total": 1414673.95,
+        "gmv_per_order": 477.44649004387446,
+        "discount_per_order": 10.85761390482619,
+        "delivery_fee_per_order": 11.592980087748904,
+        "net_revenue_per_order": 114.24253283833951,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.92436678292195,
+        "night_store_cost_total": 210148.89877779776,
+        "cm_per_order": -21.681833944582436,
+        "total_cm": -64243.273977797755,
+        "refund_amt_per_order": 15.546459669254133,
+        "cm_refund_adj_per_order": -25.102055071818345,
+        "total_cm_refund_adj": -74377.38917779776,
+        "on_time_pct": 80.02024974687816,
+        "refund_rate_pct": 5.197435032062099,
+        "refund_rate_gmv_pct": 3.256167967184241
+      },
+      {
+        "hour": 6,
+        "orders": 1407,
+        "gmv_total": 815510.44,
+        "gmv_per_order": 579.6094100923951,
+        "discount_per_order": 13.126624022743426,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.6262129353234,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.62621293532338,
+        "total_cm": 138767.0816,
+        "refund_amt_per_order": 8.556993603411515,
+        "cm_refund_adj_per_order": 96.74367434257285,
+        "total_cm_refund_adj": 136118.3498,
+        "on_time_pct": 64.88983653162758,
+        "refund_rate_pct": 2.55863539445629,
+        "refund_rate_gmv_pct": 1.476337936274611
+      },
+      {
+        "hour": 7,
+        "orders": 2922,
+        "gmv_total": 1683551.33,
+        "gmv_per_order": 576.1640417522245,
+        "discount_per_order": 10.904425051334702,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.35711567419577,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.35711567419577,
+        "total_cm": 287399.492,
+        "refund_amt_per_order": 9.950766598220397,
+        "cm_refund_adj_per_order": 96.16794702258727,
+        "total_cm_refund_adj": 281002.7412,
+        "on_time_pct": 67.07734428473648,
+        "refund_rate_pct": 2.5667351129363447,
+        "refund_rate_gmv_pct": 1.72707178461853
+      },
+      {
+        "hour": 8,
+        "orders": 4297,
+        "gmv_total": 2454785.54,
+        "gmv_per_order": 571.2789248312777,
+        "discount_per_order": 12.058643239469397,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.0284619501978,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.02846195019781,
+        "total_cm": 416931.301,
+        "refund_amt_per_order": 11.772629741680241,
+        "cm_refund_adj_per_order": 94.43848340702816,
+        "total_cm_refund_adj": 405802.1632,
+        "on_time_pct": 66.32534326274144,
+        "refund_rate_pct": 3.164998836397487,
+        "refund_rate_gmv_pct": 2.060749877156275
+      },
+      {
+        "hour": 9,
+        "orders": 5903,
+        "gmv_total": 3381705.76,
+        "gmv_per_order": 572.8791733017109,
+        "discount_per_order": 11.421655090631882,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.5206540064374,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.5206540064374,
+        "total_cm": 575664.4206,
+        "refund_amt_per_order": 11.587284431644926,
+        "cm_refund_adj_per_order": 94.97145143147551,
+        "total_cm_refund_adj": 560616.4778,
+        "on_time_pct": 66.881246823649,
+        "refund_rate_pct": 3.20176181602575,
+        "refund_rate_gmv_pct": 2.0226401956390196
+      },
+      {
+        "hour": 10,
+        "orders": 7253,
+        "gmv_total": 4162688.99,
+        "gmv_per_order": 573.9265117882256,
+        "discount_per_order": 11.689084516751688,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.69223399972427,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.69223399972427,
+        "total_cm": 708561.7732,
+        "refund_amt_per_order": 10.908051840617675,
+        "cm_refund_adj_per_order": 95.29246259478838,
+        "total_cm_refund_adj": 691156.2312,
+        "on_time_pct": 66.26223631600718,
+        "refund_rate_pct": 3.1573142148076663,
+        "refund_rate_gmv_pct": 1.9006007941035252
+      },
+      {
+        "hour": 11,
+        "orders": 8763,
+        "gmv_total": 5019682.01,
+        "gmv_per_order": 572.8268869108753,
+        "discount_per_order": 11.516805888394385,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.4882178249458,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.48821782494579,
+        "total_cm": 854289.2528,
+        "refund_amt_per_order": 10.222908821179962,
+        "cm_refund_adj_per_order": 95.23917788428619,
+        "total_cm_refund_adj": 834580.9158,
+        "on_time_pct": 66.44984594317015,
+        "refund_rate_pct": 2.8643158735592835,
+        "refund_rate_gmv_pct": 1.7846419319298676
+      },
+      {
+        "hour": 12,
+        "orders": 8742,
+        "gmv_total": 5083416.61,
+        "gmv_per_order": 581.4935495309998,
+        "discount_per_order": 11.834709448638755,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 140.32494481811943,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 99.32494481811943,
+        "total_cm": 868298.6676,
+        "refund_amt_per_order": 10.528194921070693,
+        "cm_refund_adj_per_order": 97.00874193548387,
+        "total_cm_refund_adj": 848050.422,
+        "on_time_pct": 67.60466712422787,
+        "refund_rate_pct": 3.088538091969801,
+        "refund_rate_gmv_pct": 1.8105437161877629
+      },
+      {
+        "hour": 13,
+        "orders": 7191,
+        "gmv_total": 4168523.15,
+        "gmv_per_order": 579.6861563064942,
+        "discount_per_order": 11.705335836462245,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.95578050340703,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.95578050340704,
+        "total_cm": 711591.0176,
+        "refund_amt_per_order": 11.356925323320818,
+        "cm_refund_adj_per_order": 96.45725693227645,
+        "total_cm_refund_adj": 693624.1346,
+        "on_time_pct": 66.7361980253094,
+        "refund_rate_pct": 3.212348769294952,
+        "refund_rate_gmv_pct": 1.9591506886557652
+      },
+      {
+        "hour": 14,
+        "orders": 7345,
+        "gmv_total": 4254175.61,
+        "gmv_per_order": 579.1934118447924,
+        "discount_per_order": 11.534612661674608,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.8849358202859,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.88493582028592,
+        "total_cm": 726309.8536,
+        "refund_amt_per_order": 10.436017699115045,
+        "cm_refund_adj_per_order": 96.58901192648061,
+        "total_cm_refund_adj": 709446.2926,
+        "on_time_pct": 67.59700476514637,
+        "refund_rate_pct": 2.9543907420013618,
+        "refund_rate_gmv_pct": 1.8018191308280287
+      },
+      {
+        "hour": 15,
+        "orders": 7226,
+        "gmv_total": 4170475.26,
+        "gmv_per_order": 577.1485275394409,
+        "discount_per_order": 12.350520343205092,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.25556158317187,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.25556158317187,
+        "total_cm": 709994.688,
+        "refund_amt_per_order": 10.979296983116523,
+        "cm_refund_adj_per_order": 95.84011624688625,
+        "total_cm_refund_adj": 692540.68,
+        "on_time_pct": 67.22944921118184,
+        "refund_rate_pct": 3.141433711597011,
+        "refund_rate_gmv_pct": 1.9023347473352472
+      },
+      {
+        "hour": 16,
+        "orders": 8931,
+        "gmv_total": 5170928.45,
+        "gmv_per_order": 578.9865020714366,
+        "discount_per_order": 11.302779084089128,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.89041905721643,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.89041905721643,
+        "total_cm": 883190.3326,
+        "refund_amt_per_order": 9.250774829246446,
+        "cm_refund_adj_per_order": 96.85524859478221,
+        "total_cm_refund_adj": 865014.2252,
+        "on_time_pct": 66.52110625909754,
+        "refund_rate_pct": 2.720859926100101,
+        "refund_rate_gmv_pct": 1.597753107568139
+      },
+      {
+        "hour": 17,
+        "orders": 10199,
+        "gmv_total": 5803803.39,
+        "gmv_per_order": 569.05612216884,
+        "discount_per_order": 11.699409746053535,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 137.61847673301304,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 96.61847673301304,
+        "total_cm": 985411.8442,
+        "refund_amt_per_order": 9.836128051769782,
+        "cm_refund_adj_per_order": 94.45452856162369,
+        "total_cm_refund_adj": 963341.7368,
+        "on_time_pct": 66.06530051965879,
+        "refund_rate_pct": 3.0297087949799,
+        "refund_rate_gmv_pct": 1.7284987663925677
+      },
+      {
+        "hour": 18,
+        "orders": 11572,
+        "gmv_total": 6597546.13,
+        "gmv_per_order": 570.1301529554096,
+        "discount_per_order": 12.01143017628759,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 137.78611901140684,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 96.78611901140684,
+        "total_cm": 1120008.9692,
+        "refund_amt_per_order": 10.56582699619772,
+        "cm_refund_adj_per_order": 94.46163707224333,
+        "total_cm_refund_adj": 1093110.0642,
+        "on_time_pct": 66.35845143449706,
+        "refund_rate_pct": 2.9640511579675075,
+        "refund_rate_gmv_pct": 1.853230695031154
+      },
+      {
+        "hour": 19,
+        "orders": 13255,
+        "gmv_total": 7611366.84,
+        "gmv_per_order": 574.226091286307,
+        "discount_per_order": 11.545345907204828,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.78976398340248,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.78976398340248,
+        "total_cm": 1296203.3216,
+        "refund_amt_per_order": 10.66661184458695,
+        "cm_refund_adj_per_order": 95.44310937759336,
+        "total_cm_refund_adj": 1265098.4148,
+        "on_time_pct": 66.61637118068653,
+        "refund_rate_pct": 3.1007167106752167,
+        "refund_rate_gmv_pct": 1.8575630760164492
+      },
+      {
+        "hour": 20,
+        "orders": 13008,
+        "gmv_total": 7488570.24,
+        "gmv_per_order": 575.689594095941,
+        "discount_per_order": 11.866146217712176,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.04115853321034,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.04115853321034,
+        "total_cm": 1275319.3902,
+        "refund_amt_per_order": 9.217681426814268,
+        "cm_refund_adj_per_order": 96.0132686193112,
+        "total_cm_refund_adj": 1248940.5982000001,
+        "on_time_pct": 65.64421894218943,
+        "refund_rate_pct": 2.8059655596555966,
+        "refund_rate_gmv_pct": 1.6011547753072821
+      },
+      {
+        "hour": 21,
+        "orders": 11713,
+        "gmv_total": 6762699.11,
+        "gmv_per_order": 577.3669521044993,
+        "discount_per_order": 11.74140612994109,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.43762011440282,
+        "rider_cost_per_order": 34.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 98.4376201144028,
+        "total_cm": 1152999.8444,
+        "refund_amt_per_order": 10.50260138307863,
+        "cm_refund_adj_per_order": 96.1270478101255,
+        "total_cm_refund_adj": 1125936.111,
+        "on_time_pct": 65.8072227439597,
+        "refund_rate_pct": 2.9027576197387517,
+        "refund_rate_gmv_pct": 1.8190513580309209
+      },
+      {
+        "hour": 22,
+        "orders": 8833,
+        "gmv_total": 5065071.04,
+        "gmv_per_order": 573.4259073927318,
+        "discount_per_order": 11.469809804143553,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.63034146948942,
+        "rider_cost_per_order": 42.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 89.63034146948941,
+        "total_cm": 791704.8062,
+        "refund_amt_per_order": 10.782590286425902,
+        "cm_refund_adj_per_order": 87.25817160647573,
+        "total_cm_refund_adj": 770751.4298,
+        "on_time_pct": 67.54217140269444,
+        "refund_rate_pct": 3.0680403034076758,
+        "refund_rate_gmv_pct": 1.8803807340084218
+      },
+      {
+        "hour": 23,
+        "orders": 5823,
+        "gmv_total": 3369151.28,
+        "gmv_per_order": 578.593728318736,
+        "discount_per_order": 12.14898505924781,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.6178435170874,
+        "rider_cost_per_order": 42.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 90.61784351708741,
+        "total_cm": 527667.7028,
+        "refund_amt_per_order": 10.395404430705822,
+        "cm_refund_adj_per_order": 88.33085454233213,
+        "total_cm_refund_adj": 514350.566,
+        "on_time_pct": 67.02730551262236,
+        "refund_rate_pct": 3.039670273055126,
+        "refund_rate_gmv_pct": 1.7966673197292584
+      }
+    ],
+    "by_week_period": [
+      {
+        "week_number": 9,
+        "period": "Day",
+        "orders": 18008,
+        "gmv_total": 10393302.3,
+        "gmv_per_order": 577.14917258996,
+        "discount_per_order": 11.480980675255442,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.447002221235,
+        "rider_cost_per_order": 34.83829409151488,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.60870812972011,
+        "total_cm": 1757737.616,
+        "refund_amt_per_order": 10.852582741003998,
+        "cm_refund_adj_per_order": 95.22113992669925,
+        "total_cm_refund_adj": 1714742.2878,
+        "on_time_pct": 66.49266992447801,
+        "refund_rate_pct": 3.1597067969791204,
+        "refund_rate_gmv_pct": 1.8803774234489454
+      },
+      {
+        "week_number": 9,
+        "period": "Night",
+        "orders": 3946,
+        "gmv_total": 1850449.86,
+        "gmv_per_order": 468.9431981753675,
+        "discount_per_order": 10.702866193613787,
+        "delivery_fee_per_order": 10.510643689812468,
+        "net_revenue_per_order": 111.32351672579829,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 65.28129751647238,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -18.957780790674096,
+        "total_cm": -74807.40299999999,
+        "refund_amt_per_order": 11.288707551951342,
+        "cm_refund_adj_per_order": -21.441296452103398,
+        "total_cm_refund_adj": -84607.3558,
+        "on_time_pct": 80.76533198175368,
+        "refund_rate_pct": 4.3335022807906745,
+        "refund_rate_gmv_pct": 2.407265441928808
+      },
+      {
+        "week_number": 10,
+        "period": "Day",
+        "orders": 18143,
+        "gmv_total": 10431727.02,
+        "gmv_per_order": 574.9725524995866,
+        "discount_per_order": 11.741888882764702,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.9107459957008,
+        "rider_cost_per_order": 34.79766301052748,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.11308298517335,
+        "total_cm": 1761922.6646,
+        "refund_amt_per_order": 10.382189825276967,
+        "cm_refund_adj_per_order": 94.82900122361241,
+        "total_cm_refund_adj": 1720482.5692,
+        "on_time_pct": 66.68136471366367,
+        "refund_rate_pct": 2.959819214021937,
+        "refund_rate_gmv_pct": 1.805684424437709
+      },
+      {
+        "week_number": 10,
+        "period": "Night",
+        "orders": 3766,
+        "gmv_total": 1810532.71,
+        "gmv_per_order": 480.7574907063197,
+        "discount_per_order": 10.934368029739778,
+        "delivery_fee_per_order": 10.946627721720658,
+        "net_revenue_per_order": 114.30771471056823,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 68.40148698884758,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -19.093772278279342,
+        "total_cm": -71907.1464,
+        "refund_amt_per_order": 15.237259691980881,
+        "cm_refund_adj_per_order": -22.445969410515136,
+        "total_cm_refund_adj": -84531.5208,
+        "on_time_pct": 80.03186404673393,
+        "refund_rate_pct": 4.83271375464684,
+        "refund_rate_gmv_pct": 3.1694274112285994
+      },
+      {
+        "week_number": 11,
+        "period": "Day",
+        "orders": 18177,
+        "gmv_total": 10431586.74,
+        "gmv_per_order": 573.8893513781152,
+        "discount_per_order": 11.81331847939704,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.656727237718,
+        "rider_cost_per_order": 34.838862298509106,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 96.81786493920889,
+        "total_cm": 1759858.331,
+        "refund_amt_per_order": 10.155290752049293,
+        "cm_refund_adj_per_order": 94.58370097375804,
+        "total_cm_refund_adj": 1719247.9326,
+        "on_time_pct": 66.45210980909941,
+        "refund_rate_pct": 2.9102712218737965,
+        "refund_rate_gmv_pct": 1.769555529765935
+      },
+      {
+        "week_number": 11,
+        "period": "Night",
+        "orders": 3791,
+        "gmv_total": 1796406.79,
+        "gmv_per_order": 473.8609311527302,
+        "discount_per_order": 11.13707992614086,
+        "delivery_fee_per_order": 11.73173305196518,
+        "net_revenue_per_order": 113.53098032181482,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 67.95040886309681,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -19.419428541281984,
+        "total_cm": -73619.0536,
+        "refund_amt_per_order": 11.97175679240306,
+        "cm_refund_adj_per_order": -22.053215035610656,
+        "total_cm_refund_adj": -83603.73819999999,
+        "on_time_pct": 80.32181482458455,
+        "refund_rate_pct": 4.1941440253231335,
+        "refund_rate_gmv_pct": 2.5264283264037317
+      },
+      {
+        "week_number": 12,
+        "period": "Day",
+        "orders": 18097,
+        "gmv_total": 10414467.23,
+        "gmv_per_order": 575.4803133115986,
+        "discount_per_order": 11.766588937392937,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.01701936232524,
+        "rider_cost_per_order": 34.79880643200531,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.21821293031995,
+        "total_cm": 1759357.9994,
+        "refund_amt_per_order": 11.084247112781124,
+        "cm_refund_adj_per_order": 94.7796785655081,
+        "total_cm_refund_adj": 1715227.843,
+        "on_time_pct": 66.4916837044814,
+        "refund_rate_pct": 3.111012875062165,
+        "refund_rate_gmv_pct": 1.9260862372505634
+      },
+      {
+        "week_number": 12,
+        "period": "Night",
+        "orders": 3560,
+        "gmv_total": 1686686.26,
+        "gmv_per_order": 473.78827528089886,
+        "discount_per_order": 10.442733146067415,
+        "delivery_fee_per_order": 11.601123595505618,
+        "net_revenue_per_order": 113.53714286516853,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 72.35955056179775,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -23.822407696629213,
+        "total_cm": -84807.7714,
+        "refund_amt_per_order": 13.636780898876404,
+        "cm_refund_adj_per_order": -26.822499494382022,
+        "total_cm_refund_adj": -95488.0982,
+        "on_time_pct": 80.42134831460675,
+        "refund_rate_pct": 4.859550561797753,
+        "refund_rate_gmv_pct": 2.8782436396914743
+      },
+      {
+        "week_number": 13,
+        "period": "Day",
+        "orders": 17884,
+        "gmv_total": 10266809.62,
+        "gmv_per_order": 574.0779255200179,
+        "discount_per_order": 11.93421941400134,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.67161534332365,
+        "rider_cost_per_order": 34.81189890404831,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 96.85971643927533,
+        "total_cm": 1732239.1688,
+        "refund_amt_per_order": 9.966752963542831,
+        "cm_refund_adj_per_order": 94.6670307872959,
+        "total_cm_refund_adj": 1693025.1786,
+        "on_time_pct": 66.75799597405502,
+        "refund_rate_pct": 2.9467680608365017,
+        "refund_rate_gmv_pct": 1.7361324169562227
+      },
+      {
+        "week_number": 13,
+        "period": "Night",
+        "orders": 3538,
+        "gmv_total": 1682837.46,
+        "gmv_per_order": 475.6465404183154,
+        "discount_per_order": 10.867074618428491,
+        "delivery_fee_per_order": 11.835782928208028,
+        "net_revenue_per_order": 114.08726540418316,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 72.80949689089881,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -23.722231486715657,
+        "total_cm": -83929.25499999999,
+        "refund_amt_per_order": 13.405720746184286,
+        "cm_refund_adj_per_order": -26.671490050876198,
+        "total_cm_refund_adj": -94363.7318,
+        "on_time_pct": 80.55398530243075,
+        "refund_rate_pct": 4.494064443188242,
+        "refund_rate_gmv_pct": 2.818420740408287
+      },
+      {
+        "week_number": 14,
+        "period": "Day",
+        "orders": 18157,
+        "gmv_total": 10404327.95,
+        "gmv_per_order": 573.0202098364267,
+        "discount_per_order": 12.133445503111748,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 138.3950881533293,
+        "rider_cost_per_order": 34.79572616621689,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 96.5993619871124,
+        "total_cm": 1753954.6156,
+        "refund_amt_per_order": 9.891259018560335,
+        "cm_refund_adj_per_order": 94.42328500302914,
+        "total_cm_refund_adj": 1714443.5858,
+        "on_time_pct": 66.9053257696756,
+        "refund_rate_pct": 3.0126122156743955,
+        "refund_rate_gmv_pct": 1.7261623322821156
+      },
+      {
+        "week_number": 14,
+        "period": "Night",
+        "orders": 3637,
+        "gmv_total": 1737779.54,
+        "gmv_per_order": 477.80575749243883,
+        "discount_per_order": 10.904118779213638,
+        "delivery_fee_per_order": 11.70607643662359,
+        "net_revenue_per_order": 114.42443695353313,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.8276051690954,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -21.403168215562275,
+        "total_cm": -77843.3228,
+        "refund_amt_per_order": 13.204998625240583,
+        "cm_refund_adj_per_order": -24.308267913115206,
+        "total_cm_refund_adj": -88409.1704,
+        "on_time_pct": 80.50591146549354,
+        "refund_rate_pct": 5.1141050316194665,
+        "refund_rate_gmv_pct": 2.7636750746875522
+      },
+      {
+        "week_number": 15,
+        "period": "Day",
+        "orders": 17981,
+        "gmv_total": 10397688.2,
+        "gmv_per_order": 578.2597297146988,
+        "discount_per_order": 11.155063122184528,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.76302665035314,
+        "rider_cost_per_order": 34.79105722707302,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.97196942328013,
+        "total_cm": 1761633.9822,
+        "refund_amt_per_order": 10.654417996774372,
+        "cm_refund_adj_per_order": 95.62799746398976,
+        "total_cm_refund_adj": 1719487.0224,
+        "on_time_pct": 66.62032145041988,
+        "refund_rate_pct": 3.0198542906401205,
+        "refund_rate_gmv_pct": 1.8424969696629292
+      },
+      {
+        "week_number": 15,
+        "period": "Night",
+        "orders": 3567,
+        "gmv_total": 1686725.7,
+        "gmv_per_order": 472.8695542472666,
+        "discount_per_order": 10.932632464255676,
+        "delivery_fee_per_order": 11.991869918699187,
+        "net_revenue_per_order": 113.61799271096159,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 72.21754976170452,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -23.59955705074292,
+        "total_cm": -84179.62,
+        "refund_amt_per_order": 13.158099243061397,
+        "cm_refund_adj_per_order": -26.494338884216425,
+        "total_cm_refund_adj": -94505.30679999999,
+        "on_time_pct": 79.92710961592374,
+        "refund_rate_pct": 4.625735912531539,
+        "refund_rate_gmv_pct": 2.7826065613395237
+      },
+      {
+        "week_number": 16,
+        "period": "Day",
+        "orders": 17936,
+        "gmv_total": 10323742.12,
+        "gmv_per_order": 575.5877631578946,
+        "discount_per_order": 11.782774308652987,
+        "delivery_fee_per_order": 15.0,
+        "net_revenue_per_order": 139.0370975468332,
+        "rider_cost_per_order": 34.824264049955396,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 0.0,
+        "night_store_cost_total": 0.0,
+        "cm_per_order": 97.21283349687779,
+        "total_cm": 1743609.3816,
+        "refund_amt_per_order": 10.335801739518287,
+        "cm_refund_adj_per_order": 94.93895711418376,
+        "total_cm_refund_adj": 1702825.1348,
+        "on_time_pct": 66.26895628902766,
+        "refund_rate_pct": 2.8155664585191795,
+        "refund_rate_gmv_pct": 1.795695183443811
+      },
+      {
+        "week_number": 16,
+        "period": "Night",
+        "orders": 3538,
+        "gmv_total": 1688735.94,
+        "gmv_per_order": 477.313719615602,
+        "discount_per_order": 10.787764273600905,
+        "delivery_fee_per_order": 12.443470887507067,
+        "net_revenue_per_order": 115.07918106274732,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 72.80949689089881,
+        "night_store_cost_total": 257600.0,
+        "cm_per_order": -22.730315828151497,
+        "total_cm": -80419.8574,
+        "refund_amt_per_order": 11.516871113623516,
+        "cm_refund_adj_per_order": -25.26402747314867,
+        "total_cm_refund_adj": -89384.1292,
+        "on_time_pct": 79.93216506500848,
+        "refund_rate_pct": 4.5788581119276435,
+        "refund_rate_gmv_pct": 2.412851472800419
+      }
+    ],
+    "by_exp_night": [
+      {
+        "experiment_group": "control",
+        "orders": 13589,
+        "gmv_total": 6448561.05,
+        "gmv_per_order": 474.54272205460296,
+        "discount_per_order": 10.973260725586872,
+        "delivery_fee_per_order": 25.0,
+        "net_revenue_per_order": 126.98528149238355,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.30020419591675,
+        "night_store_cost_total": 955309.4748183127,
+        "cm_per_order": -8.314922703533204,
+        "total_cm": -112991.48461831272,
+        "refund_amt_per_order": 12.978311134005445,
+        "cm_refund_adj_per_order": -11.170151153014404,
+        "total_cm_refund_adj": -151791.18401831272,
+        "on_time_pct": 80.2560894841416,
+        "refund_rate_pct": 4.5551549047023325,
+        "refund_rate_gmv_pct": 2.7349088987844814
+      },
+      {
+        "experiment_group": "free_delivery",
+        "orders": 15754,
+        "gmv_total": 7491593.21,
+        "gmv_per_order": 475.5359407134696,
+        "discount_per_order": 10.725104735305319,
+        "delivery_fee_per_order": 0.0,
+        "net_revenue_per_order": 102.25838391519613,
+        "rider_cost_per_order": 58.0,
+        "packaging_cost_per_order": 7.0,
+        "night_store_cost_per_order": 70.17205314089674,
+        "night_store_cost_total": 1105490.5251816872,
+        "cm_per_order": -32.9136692257006,
+        "total_cm": -518521.94498168724,
+        "refund_amt_per_order": 12.862511743049385,
+        "cm_refund_adj_per_order": -35.743421809171465,
+        "total_cm_refund_adj": -563101.8671816873,
+        "on_time_pct": 80.36054335406881,
+        "refund_rate_pct": 4.684524565189793,
+        "refund_rate_gmv_pct": 2.7048453422366214
+      }
+    ],
+    "by_store_night_city": [
+      {
+        "city": "Bengaluru",
+        "store_nights": 224,
+        "zero_order_nights": 0,
+        "total_orders": 10070,
+        "avg_orders_per_store_night": 44.955357142857146,
+        "min_orders": 24,
+        "max_orders": 66,
+        "total_store_cost": 515200.0,
+        "fixed_cost_per_order": 51.16186693147964
+      },
+      {
+        "city": "Gurugram",
+        "store_nights": 224,
+        "zero_order_nights": 0,
+        "total_orders": 5239,
+        "avg_orders_per_store_night": 23.388392857142858,
+        "min_orders": 10,
+        "max_orders": 35,
+        "total_store_cost": 515200.0,
+        "fixed_cost_per_order": 98.33937774384424
+      },
+      {
+        "city": "Hyderabad",
+        "store_nights": 224,
+        "zero_order_nights": 0,
+        "total_orders": 5061,
+        "avg_orders_per_store_night": 22.59375,
+        "min_orders": 12,
+        "max_orders": 34,
+        "total_store_cost": 515200.0,
+        "fixed_cost_per_order": 101.79806362378976
+      },
+      {
+        "city": "Mumbai",
+        "store_nights": 224,
+        "zero_order_nights": 0,
+        "total_orders": 8973,
+        "avg_orders_per_store_night": 40.058035714285715,
+        "min_orders": 21,
+        "max_orders": 61,
+        "total_store_cost": 515200.0,
+        "fixed_cost_per_order": 57.41669452802853
+      }
+    ],
+    "overall_night_variable_cm": 48.71,
+    "breakeven_orders_per_store_night_current": 47.2,
+    "breakeven_scenarios": [
+      {
+        "scenario": "Current blended actuals",
+        "delivery_fee": 11.58,
+        "discount": 10.84,
+        "gmv": 475.08,
+        "rider_cost": 58.0,
+        "variable_cm_per_order": 48.71,
+        "breakeven_orders_per_store_night": 47.2
+      },
+      {
+        "scenario": "Stop free delivery (\u20b925 fee all)",
+        "delivery_fee": 25.0,
+        "discount": 10.84,
+        "gmv": 475.08,
+        "rider_cost": 58.0,
+        "variable_cm_per_order": 62.13,
+        "breakeven_orders_per_store_night": 37.0
+      },
+      {
+        "scenario": "\u20b925 fee + remove NIGHT15 promo",
+        "delivery_fee": 25.0,
+        "discount": 0.0,
+        "gmv": 475.08,
+        "rider_cost": 58.0,
+        "variable_cm_per_order": 64.52,
+        "breakeven_orders_per_store_night": 35.6
+      },
+      {
+        "scenario": "\u20b929 fee + no promo + \u20b9600 AOV",
+        "delivery_fee": 29.0,
+        "discount": 0.0,
+        "gmv": 600.0,
+        "rider_cost": 58.0,
+        "variable_cm_per_order": 96.0,
+        "breakeven_orders_per_store_night": 24.0
+      },
+      {
+        "scenario": "\u20b935 fee + no promo + \u20b9650 AOV + \u20b950 rider",
+        "delivery_fee": 35.0,
+        "discount": 0.0,
+        "gmv": 650.0,
+        "rider_cost": 50.0,
+        "variable_cm_per_order": 121.0,
+        "breakeven_orders_per_store_night": 19.0
+      }
+    ],
+    "by_city_breakeven": [
+      {
+        "city": "Hyderabad",
+        "actual_orders_per_store_night": 22.59,
+        "variable_cm_per_order": 49.65,
+        "breakeven_orders_per_store_night": 46.3,
+        "total_cm_per_order": -52.14,
+        "gap_orders_per_store_night": 23.7
+      },
+      {
+        "city": "Gurugram",
+        "actual_orders_per_store_night": 23.39,
+        "variable_cm_per_order": 47.68,
+        "breakeven_orders_per_store_night": 48.2,
+        "total_cm_per_order": -50.65,
+        "gap_orders_per_store_night": 24.8
+      },
+      {
+        "city": "Mumbai",
+        "actual_orders_per_store_night": 40.06,
+        "variable_cm_per_order": 48.01,
+        "breakeven_orders_per_store_night": 47.9,
+        "total_cm_per_order": -9.41,
+        "gap_orders_per_store_night": 7.9
+      },
+      {
+        "city": "Bengaluru",
+        "actual_orders_per_store_night": 44.96,
+        "variable_cm_per_order": 49.39,
+        "breakeven_orders_per_store_night": 46.6,
+        "total_cm_per_order": -1.77,
+        "gap_orders_per_store_night": 1.6
+      }
+    ],
+    "consolidation_simulation": [
+      {
+        "city": "Hyderabad",
+        "current_4_stores_total_cm": -263896.17,
+        "consolidate_2_stores_100pct_demand_cm": -6296.17,
+        "consolidate_2_stores_85pct_demand_cm": -43991.75,
+        "savings_at_85pct_demand": 219904.43
+      },
+      {
+        "city": "Gurugram",
+        "current_4_stores_total_cm": -265379.95,
+        "consolidate_2_stores_100pct_demand_cm": -7779.95,
+        "consolidate_2_stores_85pct_demand_cm": -45252.96,
+        "savings_at_85pct_demand": 220126.99
+      },
+      {
+        "city": "Mumbai",
+        "current_4_stores_total_cm": -84421.58,
+        "consolidate_2_stores_100pct_demand_cm": 173178.42,
+        "consolidate_2_stores_85pct_demand_cm": 108561.66,
+        "savings_at_85pct_demand": 192983.24
+      },
+      {
+        "city": "Bengaluru",
+        "current_4_stores_total_cm": -17815.72,
+        "consolidate_2_stores_100pct_demand_cm": 239784.28,
+        "consolidate_2_stores_85pct_demand_cm": 165176.64,
+        "savings_at_85pct_demand": 182992.36
+      }
+    ],
+    "total_night_store_cost_8w": 2060800.0,
+    "total_store_nights": 896,
+    "zero_order_store_nights": 0,
+    "total_night_cm_8w": -631513.4295999999,
+    "total_night_cm_refund_adj_8w": -714893.0512
+  },
+  "experiment": {
+    "sample_sizes": {
+      "free_delivery": 21098,
+      "control": 20902,
+      "total": 42000
+    },
+    "srm_test": {
+      "chi2": 0.9146666666666666,
+      "p_value": 0.33887923920748797,
+      "balanced": true
+    },
+    "city_balance_test": {
+      "chi2": 2.4061572696258606,
+      "p_value": 0.4924894781041237,
+      "balanced": true,
+      "table": [
+        {
+          "city": "Bengaluru",
+          "control": 7119,
+          "free_delivery": 7255
+        },
+        {
+          "city": "Gurugram",
+          "control": 3798,
+          "free_delivery": 3729
+        },
+        {
+          "city": "Hyderabad",
+          "control": 3731,
+          "free_delivery": 3727
+        },
+        {
+          "city": "Mumbai",
+          "control": 6254,
+          "free_delivery": 6387
+        }
+      ]
+    },
+    "covariate_balance": [
+      {
+        "metric": "Tenure at launch (days)",
+        "free_delivery": 253.61716750402883,
+        "control": 256.56879724428285,
+        "abs_diff": -2.9516297402540204,
+        "lift_pct": -1.1504242807217635,
+        "ci_95_low": -5.161402926572066,
+        "ci_95_high": -0.7418565539359752,
+        "ci_95_lift_low_pct": -2.0117032866073035,
+        "ci_95_lift_high_pct": -0.2891452748362237,
+        "t_stat": -2.6180310197565047,
+        "p_value": 0.008847049709197698,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Pre-launch orders per user (W1\u2013W8)",
+        "free_delivery": 3.40757417764717,
+        "control": 3.4141230504257964,
+        "abs_diff": -0.006548872778626258,
+        "lift_pct": -0.1918171279095962,
+        "ci_95_low": -0.0648290719398331,
+        "ci_95_high": 0.051731326382580586,
+        "ci_95_lift_low_pct": -1.8988498944625873,
+        "ci_95_lift_high_pct": 1.5152156386433948,
+        "t_stat": -0.22024504216871033,
+        "p_value": 0.8256813902954211,
+        "significant_at_0_05": false
+      },
+      {
+        "metric": "Pre-launch GMV per user (\u20b9, W1\u2013W8)",
+        "free_delivery": 1961.7794449710875,
+        "control": 1972.910631996938,
+        "abs_diff": -11.131187025850522,
+        "lift_pct": -0.5642012793343696,
+        "ci_95_low": -46.1882768758404,
+        "ci_95_high": 23.925902824139357,
+        "ci_95_lift_low_pct": -2.3411236234805837,
+        "ci_95_lift_high_pct": 1.2127210648118443,
+        "t_stat": -0.6223378789630087,
+        "p_value": 0.5337231001392788,
+        "significant_at_0_05": false
+      }
+    ],
+    "itt_results": [
+      {
+        "metric": "Night orders per assigned user",
+        "free_delivery": 0.74670584889563,
+        "control": 0.6501291742416994,
+        "abs_diff": 0.0965766746539306,
+        "lift_pct": 14.85499781894516,
+        "ci_95_low": 0.06696001601422703,
+        "ci_95_high": 0.12619333329363416,
+        "ci_95_lift_low_pct": 10.29949411089391,
+        "ci_95_lift_high_pct": 19.410501526996406,
+        "t_stat": 6.391413745619907,
+        "p_value": 1.6609750493178342e-10,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Night conversion rate (%)",
+        "free_delivery": 21.528106929566782,
+        "control": 21.17500717634676,
+        "abs_diff": 0.35309975322002174,
+        "lift_pct": 1.667530736964504,
+        "ci_95_low": -0.4307462219870025,
+        "ci_95_high": 1.136945728427046,
+        "ci_95_lift_low_pct": -2.0342199575174713,
+        "ci_95_lift_high_pct": 5.369281431446479,
+        "t_stat": 0.8829320643267052,
+        "p_value": 0.3772780318304561,
+        "significant_at_0_05": false
+      },
+      {
+        "metric": "Night GMV per assigned user (\u20b9)",
+        "free_delivery": 355.0854682908333,
+        "control": 308.5140680317673,
+        "abs_diff": 46.571400259066024,
+        "lift_pct": 15.095389508873424,
+        "ci_95_low": 32.03056105886523,
+        "ci_95_high": 61.11223945926682,
+        "ci_95_lift_low_pct": 10.382204371817199,
+        "ci_95_lift_high_pct": 19.808574645929653,
+        "t_stat": 6.277555672071291,
+        "p_value": 3.4732845146968095e-10,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Night CM per assigned user (\u20b9)",
+        "free_delivery": -24.576829319446738,
+        "control": -5.405773831131601,
+        "abs_diff": -19.171055488315137,
+        "lift_pct": 354.64035468724046,
+        "ci_95_low": -20.49997389469436,
+        "ci_95_high": -17.842137081935913,
+        "ci_95_lift_low_pct": 379.2236696370085,
+        "ci_95_lift_high_pct": 330.05703973747245,
+        "t_stat": -28.275478520436632,
+        "p_value": 4.88099262737146e-174,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Day orders per assigned user (halo check)",
+        "free_delivery": 3.4539292823964356,
+        "control": 3.421299397186872,
+        "abs_diff": 0.03262988520956345,
+        "lift_pct": 0.9537278507807013,
+        "ci_95_low": -0.02597754694935544,
+        "ci_95_high": 0.09123731736848234,
+        "ci_95_lift_low_pct": -0.7592889114210585,
+        "ci_95_lift_high_pct": 2.6667446129824612,
+        "t_stat": 1.0912480092010055,
+        "p_value": 0.2751700305902763,
+        "significant_at_0_05": false
+      },
+      {
+        "metric": "Total orders per assigned user",
+        "free_delivery": 4.200635131292065,
+        "control": 4.071428571428571,
+        "abs_diff": 0.12920655986349416,
+        "lift_pct": 3.1734944527875757,
+        "ci_95_low": 0.06352837967175258,
+        "ci_95_high": 0.19488474005523576,
+        "ci_95_lift_low_pct": 1.5603461673763792,
+        "ci_95_lift_high_pct": 4.786642738198774,
+        "t_stat": 3.855885065330853,
+        "p_value": 0.00011548372926808859,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Total CM per assigned user (\u20b9)",
+        "free_delivery": 311.9727430950001,
+        "control": 326.13144176546206,
+        "abs_diff": -14.158698670461945,
+        "lift_pct": -4.341408664499204,
+        "ci_95_low": -20.388551960029123,
+        "ci_95_high": -7.928845380894766,
+        "ci_95_lift_low_pct": -6.251636410662785,
+        "ci_95_lift_high_pct": -2.4311809183356226,
+        "t_stat": -4.45457365044722,
+        "p_value": 8.427710265103089e-06,
+        "significant_at_0_05": true
+      }
+    ],
+    "conversion_ztest": {
+      "z_stat": 0.8829200723548178,
+      "p_value": 0.3772794577213896
+    },
+    "mann_whitney_night_orders": {
+      "u_stat": 222638186.5,
+      "p_value": 0.016047641520014845
+    },
+    "conditional_results": [
+      {
+        "metric": "Night orders per night buyer",
+        "free_delivery": 3.468516072214883,
+        "control": 3.070266606416629,
+        "abs_diff": 0.39824946579825404,
+        "lift_pct": 12.971168854390111,
+        "ci_95_low": 0.32913972624077575,
+        "ci_95_high": 0.46735920535573233,
+        "ci_95_lift_low_pct": 10.72023274958918,
+        "ci_95_lift_high_pct": 15.222104959191046,
+        "t_stat": 11.295949937046236,
+        "p_value": 2.171146144308199e-29,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Night repeat rate among buyers (%)",
+        "free_delivery": 88.110964332893,
+        "control": 83.25802078626299,
+        "abs_diff": 4.852943546630016,
+        "lift_pct": 5.828800037282076,
+        "ci_95_low": 3.404894747061524,
+        "ci_95_high": 6.300992346198507,
+        "ci_95_lift_low_pct": 4.089569647352593,
+        "ci_95_lift_high_pct": 7.568030427211559,
+        "t_stat": 6.56947112651334,
+        "p_value": 5.338450508313033e-11,
+        "significant_at_0_05": true
+      },
+      {
+        "metric": "Night AOV (\u20b9/order)",
+        "free_delivery": 475.5359407134696,
+        "control": 474.54272205460296,
+        "abs_diff": 0.9932186588666241,
+        "lift_pct": 0.20930015627809795,
+        "ci_95_low": -4.189163552374633,
+        "ci_95_high": 6.175600870107881,
+        "ci_95_lift_low_pct": -0.8827790118109975,
+        "ci_95_lift_high_pct": 1.3013793243671936,
+        "t_stat": 0.37564861664241694,
+        "p_value": 0.7071809123366546,
+        "significant_at_0_05": false
+      },
+      {
+        "metric": "Night CM per order (\u20b9)",
+        "free_delivery": -32.9136692257006,
+        "control": -8.314922703533206,
+        "abs_diff": -24.598746522167396,
+        "lift_pct": 295.8385471426549,
+        "ci_95_low": -25.888407510024685,
+        "ci_95_high": -23.309085534310107,
+        "ci_95_lift_low_pct": 311.3487452989081,
+        "ci_95_lift_high_pct": 280.32834898640164,
+        "t_stat": -37.38554795609741,
+        "p_value": 9.307166993743072e-299,
+        "significant_at_0_05": true
+      }
+    ],
+    "incremental_economics": {
+      "extra_night_orders_per_user": 0.09658,
+      "extra_night_orders_total_scaled": 2037.6,
+      "extra_night_cm_total_scaled": -404470.93,
+      "cm_impact_per_incremental_night_order": 198.51
+    },
+    "weekly_novelty": [
+      {
+        "week_number": 9,
+        "launch_week": 1,
+        "free_delivery_opu": 0.1084,
+        "control_opu": 0.07937,
+        "lift_pct": 36.57,
+        "ci_95_lift_low_pct": 28.02,
+        "ci_95_lift_high_pct": 45.13,
+        "p_value": 5.607615646672936e-17,
+        "free_orders": 2287,
+        "ctrl_orders": 1659
+      },
+      {
+        "week_number": 10,
+        "launch_week": 2,
+        "free_delivery_opu": 0.10034,
+        "control_opu": 0.07889,
+        "lift_pct": 27.19,
+        "ci_95_lift_low_pct": 18.9,
+        "ci_95_lift_high_pct": 35.48,
+        "p_value": 1.307087471580762e-10,
+        "free_orders": 2117,
+        "ctrl_orders": 1649
+      },
+      {
+        "week_number": 11,
+        "launch_week": 3,
+        "free_delivery_opu": 0.09536,
+        "control_opu": 0.08511,
+        "lift_pct": 12.05,
+        "ci_95_lift_low_pct": 4.29,
+        "ci_95_lift_high_pct": 19.8,
+        "p_value": 0.002333477508851661,
+        "free_orders": 2012,
+        "ctrl_orders": 1779
+      },
+      {
+        "week_number": 12,
+        "launch_week": 4,
+        "free_delivery_opu": 0.09044,
+        "control_opu": 0.07904,
+        "lift_pct": 14.42,
+        "ci_95_lift_low_pct": 6.47,
+        "ci_95_lift_high_pct": 22.38,
+        "p_value": 0.00037884475040407734,
+        "free_orders": 1908,
+        "ctrl_orders": 1652
+      },
+      {
+        "week_number": 13,
+        "launch_week": 5,
+        "free_delivery_opu": 0.0883,
+        "control_opu": 0.08014,
+        "lift_pct": 10.19,
+        "ci_95_lift_low_pct": 2.31,
+        "ci_95_lift_high_pct": 18.07,
+        "p_value": 0.011232530703895932,
+        "free_orders": 1863,
+        "ctrl_orders": 1675
+      },
+      {
+        "week_number": 14,
+        "launch_week": 6,
+        "free_delivery_opu": 0.09167,
+        "control_opu": 0.08148,
+        "lift_pct": 12.51,
+        "ci_95_lift_low_pct": 4.68,
+        "ci_95_lift_high_pct": 20.34,
+        "p_value": 0.0017452125101610934,
+        "free_orders": 1934,
+        "ctrl_orders": 1703
+      },
+      {
+        "week_number": 15,
+        "launch_week": 7,
+        "free_delivery_opu": 0.08797,
+        "control_opu": 0.08186,
+        "lift_pct": 7.47,
+        "ci_95_lift_low_pct": -0.37,
+        "ci_95_lift_high_pct": 15.31,
+        "p_value": 0.06195433040707566,
+        "free_orders": 1856,
+        "ctrl_orders": 1711
+      },
+      {
+        "week_number": 16,
+        "launch_week": 8,
+        "free_delivery_opu": 0.08423,
+        "control_opu": 0.08425,
+        "lift_pct": -0.03,
+        "ci_95_lift_low_pct": -7.5,
+        "ci_95_lift_high_pct": 7.44,
+        "p_value": 0.9939562896733345,
+        "free_orders": 1777,
+        "ctrl_orders": 1761
+      }
+    ],
+    "novelty_trend": {
+      "slope_pp_per_week": -4.2577380952380945,
+      "intercept": 34.20607142857143,
+      "r_squared": 0.8144769832484628,
+      "p_value": 0.002152057302642833,
+      "early_avg_lift_w9_w10": 31.880000000000003,
+      "late_avg_lift_w15_w16": 3.7199999999999998
+    },
+    "city_heterogeneity": [
+      {
+        "city": "Bengaluru",
+        "free_users": 7255,
+        "ctrl_users": 7119,
+        "free_opu": 0.7359,
+        "ctrl_opu": 0.6646,
+        "lift_pct": 10.74,
+        "p_value": 0.0056750069760605065,
+        "cm_diff_per_user": -16.39
+      },
+      {
+        "city": "Gurugram",
+        "free_users": 3729,
+        "ctrl_users": 3798,
+        "free_opu": 0.7654,
+        "ctrl_opu": 0.628,
+        "lift_pct": 21.88,
+        "p_value": 0.00014618003468830246,
+        "cm_diff_per_user": -24.09
+      },
+      {
+        "city": "Hyderabad",
+        "free_users": 3727,
+        "ctrl_users": 3731,
+        "free_opu": 0.7124,
+        "ctrl_opu": 0.6449,
+        "lift_pct": 10.47,
+        "p_value": 0.05576614786711855,
+        "cm_diff_per_user": -21.46
+      },
+      {
+        "city": "Mumbai",
+        "free_users": 6387,
+        "ctrl_users": 6254,
+        "free_opu": 0.7681,
+        "ctrl_opu": 0.6503,
+        "lift_pct": 18.12,
+        "p_value": 2.0505058669062275e-05,
+        "cm_diff_per_user": -18.76
+      }
+    ]
+  },
+  "bonus": {
+    "halo_observational": [
+      {
+        "is_night_user": false,
+        "users": 33032,
+        "pre_day_orders": 3.399128118188423,
+        "post_day_orders": 3.437303221118915,
+        "day_order_delta": 0.038175102930491644,
+        "pre_day_gmv": 1960.8684079074837,
+        "post_day_gmv": 1978.0212672559942,
+        "day_gmv_delta": 17.152859348510535,
+        "post_night_orders": 0.0
+      },
+      {
+        "is_night_user": true,
+        "users": 8968,
+        "pre_day_orders": 3.4539473684210527,
+        "post_day_orders": 3.4391168599464765,
+        "day_order_delta": -0.014830508474576272,
+        "pre_day_gmv": 1991.0788927297058,
+        "post_day_gmv": 1976.5446788581623,
+        "day_gmv_delta": -14.534213871543265,
+        "post_night_orders": 3.2719669937555755
+      }
+    ],
+    "halo_obs_ttest": {
+      "t_stat": -1.7013571388232551,
+      "p_value": 0.08889780166648435
+    },
+    "halo_causal_exp_did": {
+      "free_delivery_day_delta": 0.04635510474926533,
+      "control_day_delta": 0.007176346761075495,
+      "diff": 0.03917875798818984,
+      "t_stat": 1.533480457708339,
+      "p_value": 0.12516505201197392
+    },
+    "total_day_orders_pre_8w": 143255,
+    "total_day_orders_post_8w": 144383,
+    "day_orders_change_pct": 0.7874070713064116,
+    "forecast_history_daily": [
+      {
+        "date": "2026-09-28",
+        "actual_orders": 581
+      },
+      {
+        "date": "2026-09-29",
+        "actual_orders": 536
+      },
+      {
+        "date": "2026-09-30",
+        "actual_orders": 635
+      },
+      {
+        "date": "2026-10-01",
+        "actual_orders": 559
+      },
+      {
+        "date": "2026-10-02",
+        "actual_orders": 526
+      },
+      {
+        "date": "2026-10-03",
+        "actual_orders": 523
+      },
+      {
+        "date": "2026-10-04",
+        "actual_orders": 586
+      },
+      {
+        "date": "2026-10-05",
+        "actual_orders": 536
+      },
+      {
+        "date": "2026-10-06",
+        "actual_orders": 534
+      },
+      {
+        "date": "2026-10-07",
+        "actual_orders": 514
+      },
+      {
+        "date": "2026-10-08",
+        "actual_orders": 520
+      },
+      {
+        "date": "2026-10-09",
+        "actual_orders": 551
+      },
+      {
+        "date": "2026-10-10",
+        "actual_orders": 587
+      },
+      {
+        "date": "2026-10-11",
+        "actual_orders": 524
+      },
+      {
+        "date": "2026-10-12",
+        "actual_orders": 518
+      },
+      {
+        "date": "2026-10-13",
+        "actual_orders": 564
+      },
+      {
+        "date": "2026-10-14",
+        "actual_orders": 532
+      },
+      {
+        "date": "2026-10-15",
+        "actual_orders": 551
+      },
+      {
+        "date": "2026-10-16",
+        "actual_orders": 546
+      },
+      {
+        "date": "2026-10-17",
+        "actual_orders": 532
+      },
+      {
+        "date": "2026-10-18",
+        "actual_orders": 548
+      },
+      {
+        "date": "2026-10-19",
+        "actual_orders": 490
+      },
+      {
+        "date": "2026-10-20",
+        "actual_orders": 521
+      },
+      {
+        "date": "2026-10-21",
+        "actual_orders": 527
+      },
+      {
+        "date": "2026-10-22",
+        "actual_orders": 496
+      },
+      {
+        "date": "2026-10-23",
+        "actual_orders": 521
+      },
+      {
+        "date": "2026-10-24",
+        "actual_orders": 472
+      },
+      {
+        "date": "2026-10-25",
+        "actual_orders": 533
+      },
+      {
+        "date": "2026-10-26",
+        "actual_orders": 480
+      },
+      {
+        "date": "2026-10-27",
+        "actual_orders": 522
+      },
+      {
+        "date": "2026-10-28",
+        "actual_orders": 543
+      },
+      {
+        "date": "2026-10-29",
+        "actual_orders": 471
+      },
+      {
+        "date": "2026-10-30",
+        "actual_orders": 521
+      },
+      {
+        "date": "2026-10-31",
+        "actual_orders": 494
+      },
+      {
+        "date": "2026-11-01",
+        "actual_orders": 507
+      },
+      {
+        "date": "2026-11-02",
+        "actual_orders": 521
+      },
+      {
+        "date": "2026-11-03",
+        "actual_orders": 525
+      },
+      {
+        "date": "2026-11-04",
+        "actual_orders": 502
+      },
+      {
+        "date": "2026-11-05",
+        "actual_orders": 522
+      },
+      {
+        "date": "2026-11-06",
+        "actual_orders": 524
+      },
+      {
+        "date": "2026-11-07",
+        "actual_orders": 529
+      },
+      {
+        "date": "2026-11-08",
+        "actual_orders": 514
+      },
+      {
+        "date": "2026-11-09",
+        "actual_orders": 509
+      },
+      {
+        "date": "2026-11-10",
+        "actual_orders": 522
+      },
+      {
+        "date": "2026-11-11",
+        "actual_orders": 504
+      },
+      {
+        "date": "2026-11-12",
+        "actual_orders": 510
+      },
+      {
+        "date": "2026-11-13",
+        "actual_orders": 505
+      },
+      {
+        "date": "2026-11-14",
+        "actual_orders": 524
+      },
+      {
+        "date": "2026-11-15",
+        "actual_orders": 493
+      },
+      {
+        "date": "2026-11-16",
+        "actual_orders": 499
+      },
+      {
+        "date": "2026-11-17",
+        "actual_orders": 516
+      },
+      {
+        "date": "2026-11-18",
+        "actual_orders": 551
+      },
+      {
+        "date": "2026-11-19",
+        "actual_orders": 447
+      },
+      {
+        "date": "2026-11-20",
+        "actual_orders": 516
+      },
+      {
+        "date": "2026-11-21",
+        "actual_orders": 505
+      },
+      {
+        "date": "2026-11-22",
+        "actual_orders": 504
+      }
+    ],
+    "forecast_next_28d": [
+      {
+        "date": "2026-11-23",
+        "forecast_orders": 495.3,
+        "lower_95": 451.2,
+        "upper_95": 539.5,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-24",
+        "forecast_orders": 510.0,
+        "lower_95": 465.4,
+        "upper_95": 554.6,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-25",
+        "forecast_orders": 519.7,
+        "lower_95": 474.6,
+        "upper_95": 564.7,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-26",
+        "forecast_orders": 491.9,
+        "lower_95": 446.5,
+        "upper_95": 537.4,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-27",
+        "forecast_orders": 509.7,
+        "lower_95": 463.9,
+        "upper_95": 555.6,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-28",
+        "forecast_orders": 505.3,
+        "lower_95": 458.9,
+        "upper_95": 551.6,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-29",
+        "forecast_orders": 511.7,
+        "lower_95": 464.9,
+        "upper_95": 558.4,
+        "forecast_week": 17
+      },
+      {
+        "date": "2026-11-30",
+        "forecast_orders": 494.7,
+        "lower_95": 447.5,
+        "upper_95": 541.8,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-01",
+        "forecast_orders": 509.4,
+        "lower_95": 461.8,
+        "upper_95": 556.9,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-02",
+        "forecast_orders": 519.1,
+        "lower_95": 471.1,
+        "upper_95": 567.1,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-03",
+        "forecast_orders": 491.4,
+        "lower_95": 443.0,
+        "upper_95": 539.8,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-04",
+        "forecast_orders": 509.3,
+        "lower_95": 460.5,
+        "upper_95": 558.0,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-05",
+        "forecast_orders": 504.8,
+        "lower_95": 455.6,
+        "upper_95": 554.0,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-06",
+        "forecast_orders": 511.2,
+        "lower_95": 461.7,
+        "upper_95": 560.8,
+        "forecast_week": 18
+      },
+      {
+        "date": "2026-12-07",
+        "forecast_orders": 494.3,
+        "lower_95": 444.3,
+        "upper_95": 544.2,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-08",
+        "forecast_orders": 509.0,
+        "lower_95": 458.7,
+        "upper_95": 559.4,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-09",
+        "forecast_orders": 518.8,
+        "lower_95": 468.0,
+        "upper_95": 569.5,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-10",
+        "forecast_orders": 491.1,
+        "lower_95": 439.9,
+        "upper_95": 542.2,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-11",
+        "forecast_orders": 508.9,
+        "lower_95": 457.5,
+        "upper_95": 560.4,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-12",
+        "forecast_orders": 504.5,
+        "lower_95": 452.6,
+        "upper_95": 556.4,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-13",
+        "forecast_orders": 511.0,
+        "lower_95": 458.7,
+        "upper_95": 563.2,
+        "forecast_week": 19
+      },
+      {
+        "date": "2026-12-14",
+        "forecast_orders": 494.0,
+        "lower_95": 441.4,
+        "upper_95": 546.6,
+        "forecast_week": 20
+      },
+      {
+        "date": "2026-12-15",
+        "forecast_orders": 508.8,
+        "lower_95": 455.8,
+        "upper_95": 561.8,
+        "forecast_week": 20
+      },
+      {
+        "date": "2026-12-16",
+        "forecast_orders": 518.5,
+        "lower_95": 465.2,
+        "upper_95": 571.9,
+        "forecast_week": 20
+      },
+      {
+        "date": "2026-12-17",
+        "forecast_orders": 490.9,
+        "lower_95": 437.1,
+        "upper_95": 544.6,
+        "forecast_week": 20
+      },
+      {
+        "date": "2026-12-18",
+        "forecast_orders": 508.8,
+        "lower_95": 454.7,
+        "upper_95": 562.8,
+        "forecast_week": 20
+      },
+      {
+        "date": "2026-12-19",
+        "forecast_orders": 504.3,
+        "lower_95": 449.9,
+        "upper_95": 558.8,
+        "forecast_week": 20
+      },
+      {
+        "date": "2026-12-20",
+        "forecast_orders": 510.8,
+        "lower_95": 456.0,
+        "upper_95": 565.6,
+        "forecast_week": 20
+      }
+    ],
+    "forecast_next_4_weeks": [
+      {
+        "forecast_week": 17,
+        "forecast_orders": 3543.6,
+        "lower_95": 3225.4,
+        "upper_95": 3861.8
+      },
+      {
+        "forecast_week": 18,
+        "forecast_orders": 3539.9,
+        "lower_95": 3201.2,
+        "upper_95": 3878.3999999999996
+      },
+      {
+        "forecast_week": 19,
+        "forecast_orders": 3537.6,
+        "lower_95": 3179.7,
+        "upper_95": 3895.3
+      },
+      {
+        "forecast_week": 20,
+        "forecast_orders": 3536.1,
+        "lower_95": 3160.1,
+        "upper_95": 3912.1
+      }
+    ],
+    "forecast_validation": {
+      "method": "Damped Additive Holt-Winters (period=7 days)",
+      "holdout_days": 14,
+      "mae_orders_per_day": 15.49,
+      "mape_pct": 3.12
+    }
+  }
+}
