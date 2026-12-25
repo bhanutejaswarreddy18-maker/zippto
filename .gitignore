@@ -14,7 +14,11 @@ env/
 data/raw/*.csv
 data/raw/*.json
 data/raw/*.zip
-data/processed/
+!data/raw/cost_sheet.json
+!data/raw/cost_rider_by_hour.csv
+data/processed/*
+!data/processed/orders_delivered_clean.parquet
+!data/processed/store_nights.parquet
 *.zip
 *.db
 
